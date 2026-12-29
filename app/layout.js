@@ -1,5 +1,4 @@
 import "@fontsource-variable/dm-sans/index.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
 const title = "Ishika Patel | Full-Stack Web Developer";
 const description =
@@ -11,12 +10,12 @@ export const metadata = {
 };
 export default function Layout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}",
+              "try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch{}",
           }}
         />
       </head>

@@ -9,17 +9,13 @@ import {
   Menu,
   X,
   ArrowUp,
-  CodeXml,
-  Globe,
-  Database,
-  Terminal,
   ArrowRight,
   Mail,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import { projects, email, github, jobs } from "./data";
 import Art from "./Art";
-const sections = ["Home", "Work", "About", "Skills", "Experience", "Contact"];
+const sections = ["Home", "Work", "About", "Experience", "Contact"];
 function Header() {
   const [active, set] = useState("Home"),
     [open, toggle] = useState(false);
@@ -120,7 +116,15 @@ function Work() {
               }}
             >
               <div className={"poster art" + i}>
-                <img alt={i === 2 ? "Spatula Stories recipe instructions" : p.name + " homepage"} loading="lazy" src={"/" + i + ".webp"} />
+                <img
+                  alt={
+                    i === 2
+                      ? "Spatula Stories recipe instructions"
+                      : p.name + " homepage"
+                  }
+                  loading="lazy"
+                  src={"/" + i + ".webp"}
+                />
               </div>
               <div className="flex justify-between items-center mt-5">
                 <h3>{p.name}</h3>
@@ -200,9 +204,7 @@ function Contact() {
   return (
     <div className="split">
       <div>
-        <h2>
-          Let’s <em>talk.</em>
-        </h2>
+        <h2>Let’s talk.</h2>
         <p>
           Have a project in mind or a role to discuss? Tell me what you’re
           building and where you need help.
@@ -265,9 +267,7 @@ export default function Page() {
               <i />
               Available for work
             </div>
-            <h1>
-              Ishika <em>Patel</em>
-            </h1>
+            <h1>Ishika Patel</h1>
             <h2>Full-Stack Web Developer</h2>
             <p>
               I build storefronts and web apps that make everyday tasks feel
@@ -286,16 +286,12 @@ export default function Page() {
           <Art />
         </section>
         <Section id="Work">
-          <h2>
-            Selected <em>work</em>
-          </h2>
+          <h2>Selected work</h2>
           <Work />
         </Section>
         <Section id="About">
           <div className="split">
-            <h2>
-              About <em>me</em>
-            </h2>
+            <h2>About me</h2>
             <div>
               <p>
                 When I build a store, I think about both sides of the checkout.
@@ -309,58 +305,11 @@ export default function Page() {
                 Marketing at the University of Auckland, studying how people
                 make decisions about products.
               </p>
-              <details>
-                <summary>Certifications & achievements</summary>
-                {[
-                  "Google · Foundations of Digital Marketing and E-Commerce",
-                  "Tally Account Package · ERP 9 with GST and TDS",
-                  "NPTEL · Incubation & Entrepreneurship · 100/100",
-                ].map((v, i) => (
-                  <a
-                    className="block my-4"
-                    key={v}
-                    href={
-                      "https://drive.google.com/file/d/" +
-                      [
-                        "1Tz7KUt54owai_hpwPlYDMZ3VIljlkZMi",
-                        "17C_ibvdNpMp-hewQ7FzuRyuYxaChqZSX",
-                        "1NoUP5b9Ezm3P1ifcMr3kYQ8ZvMyXDF6T",
-                      ][i] +
-                      "/view"
-                    }
-                  >
-                    {v} ↗
-                  </a>
-                ))}
-              </details>
             </div>
           </div>
         </Section>
-        <Section id="Skills">
-          <h2>
-            Technical <em>skills</em>
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              [CodeXml, "Languages", "C C++ Python MATLAB JavaScript"],
-              [Globe, "Web development", "Node.js Express.js React.js Shopify"],
-              [Database, "Databases", "MongoDB MySQL"],
-              [Terminal, "DevOps & tools", "Docker Git AWS"],
-            ].map(([Icon, title, list]) => (
-              <div key={title} className="skill">
-                <Icon />
-                <h4>{title}</h4>
-                {list.split(" ").map((s) => (
-                  <span key={s}>{s}</span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </Section>
         <Section id="Experience">
-          <h2>
-            Work <em>experience</em>
-          </h2>
+          <h2>Work experience</h2>
           {jobs.map(([date, role, org, items]) => (
             <div className="split job" key={role}>
               <small>{date}</small>
