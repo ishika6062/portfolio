@@ -138,7 +138,7 @@ function scrollMotion() {
   });
   document.querySelectorAll(".job").forEach((job) => {
     gsap.from(job.querySelectorAll(".job-copy,.job-date"), {
-      x: 28,
+      x: Math.min(28, window.innerWidth * 0.035),
       opacity: 0.88,
       stagger: 0.16,
       scrollTrigger: scrub(job, "top 92%", "top 63%"),

@@ -50,6 +50,7 @@ export default function Contact() {
   }
   return (
     <section id="Contact">
+      <p className="index">04 / Contact</p>
       <h2 className="closing">
         Let’s talk
         <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />

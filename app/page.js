@@ -9,19 +9,15 @@ import { jobs, projects } from "./data";
 function Hero() {
   return (
     <section id="Home" tabIndex={-1}>
-      <div className="coverTop">
-        <span className="availability">Available for work</span>
-        <span className="edition">Portfolio &nbsp; / &nbsp; 2026</span>
-      </div>
-      <Name />
-      <div className="deck">
-        <div>
-          <p className="title">Full-Stack Web Developer</p>
-          <p>
-            I build online stores and web apps that make it easier to find, buy
-            and exchange products.
-          </p>
-        </div>
+      <div className="poster">
+        <div className="ridge" aria-hidden="true" />
+        <p className="availability">Available for work</p>
+        <Name />
+        <p className="title">Full-Stack Web Developer</p>
+        <p className="intro">
+          I build online stores and web apps that make it easier to find, buy
+          and exchange products.
+        </p>
         <div className="actions flex gap-3">
           <a className="btn primary" href="#Projects">
             Explore my work <ArrowDown />
@@ -31,9 +27,12 @@ function Hero() {
           </a>
         </div>
       </div>
-      <a className="scroll" href="#About">
-        <ArrowDown size={17} /> Scroll to explore
-      </a>
+      <div className="folio">
+        <a className="scroll" href="#About">
+          <ArrowDown size={16} /> Scroll to explore
+        </a>
+        <span>Portfolio &nbsp; / &nbsp; 2026</span>
+      </div>
     </section>
   );
 }
@@ -41,7 +40,7 @@ function Hero() {
 function About() {
   return (
     <section id="About">
-      <h2 className="index">About me</h2>
+      <h2 className="index">01 / About me</h2>
       <p className="statement">
         <span>I build for the person </span>
         <span>using the site and the </span>
@@ -75,7 +74,8 @@ function About() {
 function Experience() {
   return (
     <section id="Experience">
-      <h2>Experience</h2>
+      <p className="index">02 / Experience</p>
+      <h2>Where I’ve worked</h2>
       <div className="timeline">
         <div className="timeline-line" aria-hidden="true" />
         {jobs.map(({ date, company, role, points }) => (
@@ -107,12 +107,16 @@ function Experience() {
 function Projects() {
   return (
     <section id="Projects">
+      <p className="index">03 / Projects</p>
       <h2 className="showcase-title">
         Selected projects<span>.</span>
       </h2>
-      {projects.map((project) => (
+      {projects.map((project, i) => (
         <article key={project.name} className="project">
           <div className="frame">
+            <span className="plate">
+              FIG. 0{i + 1} / {project.name}
+            </span>
             <a
               className="preview"
               aria-label={
