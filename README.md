@@ -22,7 +22,7 @@ Edit app/data.js for project content and profile links. The LinkedIn link stays 
 
 ## Project images and links
 
-In app/data.js each project has its own name, date, image, alt text, action label, URL, introduction, case study and features. Put replacement screenshots in public as optimised 8:5 WebP files (for example 1440 × 900). Reference public/example.webp as /example.webp and update alt to describe the screen. Keep the original résumé at public/Ishika-Patel.pdf. The Ridge artwork uses day.webp and night.webp. Edit the animated name in app/Name.js.
+In app/data.js each project has its own name, date, image, alt text, action label, URL, introduction, case study and features. Put replacement screenshots in public as optimised 8:5 WebP files (for example 1440 × 900). Reference public/example.webp as /example.webp and update alt to describe the screen. Keep the original résumé at public/Ishika-Patel.pdf. The Field Notes artwork uses day.webp and night.webp. Edit the animated name in app/Name.js.
 
 Before publishing, check both themes, navigate the menu using Tab and Escape, open each case study and download the résumé. After configuring Resend, test with your own address and check the inbox for delivery.
 

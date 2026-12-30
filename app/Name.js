@@ -4,7 +4,12 @@ export default function Name() {
       {["Ishika", "Patel"].map((word, row) => (
         <span key={word} aria-hidden="true">
           {[...word].map((letter, i) => (
-            <b key={i} style={{ "--order": row * 6 + i }}>
+            <b
+              key={i}
+              style={
+                /** @type {React.CSSProperties} */ ({ "--order": row * 6 + i })
+              }
+            >
               {letter}
             </b>
           ))}

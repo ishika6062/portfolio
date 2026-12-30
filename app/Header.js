@@ -5,9 +5,11 @@ const links = ["Home", "About", "Experience", "Projects", "Contact"];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("Home");
+  const [atTop, setAtTop] = useState(true);
   const trigger = useRef(null);
   useEffect(() => {
-    const update = () =>
+    const update = () => {
+      setAtTop(scrollY < 8);
       setActive(
         window.innerHeight + scrollY >=
           document.documentElement.scrollHeight - 2
@@ -19,6 +21,7 @@ export default function Header() {
               )
               .pop() || "Home",
       );
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -45,6 +48,7 @@ export default function Header() {
   }
   return (
     <header
+      className={atTop && !open ? "at-top" : ""}
       onKeyDown={(e) => {
         if (open && e.key === "Escape") {
           setOpen(false);

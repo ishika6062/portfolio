@@ -10,28 +10,17 @@ function Hero() {
   return (
     <section id="Home" tabIndex={-1}>
       <div className="poster">
-        <div className="ridge" aria-hidden="true" />
         <p className="availability">Available for work</p>
         <Name />
         <p className="title">Full-Stack Web Developer</p>
-        <p className="intro">
-          I build online stores and web apps that make it easier to find, buy
-          and exchange products.
-        </p>
         <div className="actions flex gap-3">
           <a className="btn primary" href="#Projects">
-            Explore my work <ArrowDown />
+            Explore my work
           </a>
           <a className="btn" href="#Contact">
-            Let’s work together <ArrowUpRight />
+            Let’s talk
           </a>
         </div>
-      </div>
-      <div className="folio">
-        <a className="scroll" href="#About">
-          <ArrowDown size={16} /> Scroll to explore
-        </a>
-        <span>Portfolio &nbsp; / &nbsp; 2026</span>
       </div>
     </section>
   );
