@@ -3,11 +3,14 @@ export const github = "https://github.com/ishika6062";
 export const projects = [
   {
     name: "Summer5",
-    tools: "Shopify",
+    date: "December 2025",
+    image: "/0.webp",
+    alt: "Summer5 wellness storefront with shopping categories",
+    action: "Visit Summer5",
     url: "https://summer5.store",
     intro:
-      "A luxury home and wellness storefront with 50+ products from multiple brands.",
-    body: "With several brands in one catalogue, shoppers needed a quick way to narrow their choices. I built and launched the store, connecting product discovery to checkout and order tracking.",
+      "I developed and launched a Shopify storefront for 50+ luxury home and wellness products across multiple brands.",
+    body: "Shoppers needed to compare products across brands. I configured five filters and sorting so they could narrow the catalogue before opening a detailed listing.",
     features: [
       "Search, sorting and detailed product listings",
       "Filters for category, availability, price, material and brand",
@@ -16,24 +19,30 @@ export const projects = [
   },
   {
     name: "ReWear",
-    tools: "React.js · Express.js · Node.js · MongoDB · JWT",
+    date: "October 2025",
+    image: "/1.webp",
+    alt: "ReWear clothing exchange homepage and swap process",
+    action: "View on GitHub",
     url: github + "/Rewear",
     intro:
-      "A clothing exchange where members can swap directly or redeem points.",
-    body: "A direct swap only works when two people want each other’s items. I built a second exchange option using points and gave administrators a way to review listings.",
+      "I built a clothing exchange in React.js where members can swap directly or redeem points.",
+    body: "A direct swap only works when two people want each other’s items. I used Node.js, Express.js and MongoDB to manage points and give administrators a way to review listings.",
     features: [
-      "JWT authentication and separate user and admin permissions",
+      "JWT authentication and separate user and admin permissions securing 100% of protected API routes",
       "Image uploads, admin approvals and real-time dashboard updates",
       "Create, read, update and delete operations for users, items, swaps, points and admin actions",
     ],
   },
   {
     name: "Spatula Stories",
-    tools: "HTML · CSS · Bootstrap · JavaScript · React.js",
+    date: "April 2025",
+    image: "/2.webp",
+    alt: "Spatula Stories instructions for making poha",
+    action: "View on GitHub",
     url: github + "/Spatula-Stories",
     intro:
-      "A vegetarian recipe collection designed for browsing on any screen.",
-    body: "For my Web Technology project, I designed and developed a recipe site for people who know what they want to cook and those still looking for ideas.",
+      "I built a vegetarian recipe site in React.js for people who want to search by name or browse by category.",
+    body: "For this Web Technology project, I used HTML, CSS and Bootstrap to keep instructions readable on small screens, and JavaScript to filter the recipe collection.",
     features: [
       "Search for a specific recipe",
       "Browse by recipe category",
@@ -42,23 +51,24 @@ export const projects = [
   },
 ];
 export const jobs = [
-  [
-    "2026",
-    "Web Development Intern",
-    "RB Infotech",
-    [
-      "Built a scalable MERN e-commerce platform with reusable modules, reducing component redundancy by 30%.",
-      "Developed dynamic product pages and a client-side cart that retained items across sessions, improving user interaction efficiency by 25%.",
-      "Added JWT and Google OAuth authentication with protected routes, reducing login errors by 40%.",
+  {
+    date: "2026",
+    role: "Web Development Intern",
+    company: "RB Infotech",
+    points: [
+      "Built an e-commerce platform with MongoDB, Express.js, React and Node.js. Reusable modules reduced component redundancy by 30%.",
+      "Built dynamic product pages and a client-side cart with session persistence. These changes improved user interaction efficiency by 25% and reduced cart drop-offs.",
+      "Added JWT and Google OAuth authentication with protected routes, reducing login errors by 40% and improving session reliability.",
     ],
-  ],
-  [
-    "Jan – Aug 2024",
-    "Content Writing Intern",
-    "Innovation and Incubation Centre, PDEU",
-    [
-      "Drafted website copy, presentation content and communications materials.",
+  },
+  {
+    date: "January – August 2024",
+    role: "Content Writing Intern",
+    company: "Innovation and Incubation Centre, PDEU",
+    points: [
+      "Helped prepare communications materials and drafted copy for presentations and the website.",
       "Worked with the marketing team to plan social posts and write captions.",
     ],
-  ],
+  },
 ];
+export const linkedin = "";

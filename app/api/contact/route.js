@@ -1,7 +1,7 @@
 import { email } from "../../data";
 export async function POST(request) {
   const data = await request.json().catch(() => null);
-  const reply = (status) => Response.json({ ok: status === 200 }, { status });
+  const reply = (status) => Response.json({ ok: status === 202 }, { status });
   const limits = { name: 100, email: 254, subject: 150, message: 5000 };
   if (
     !data ||
@@ -12,7 +12,7 @@ export async function POST(request) {
         !data[key].trim() ||
         data[key].length > max,
     ) ||
-    !/^\S+@[^@\s]+\.[^@\s]+$/.test(data.email) ||
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email) ||
     /[\r\n]/.test(data.subject)
   )
     return reply(400);
@@ -34,7 +34,7 @@ export async function POST(request) {
       }),
       signal: AbortSignal.timeout(10000),
     });
-    return reply(result.ok ? 200 : 502);
+    return reply(result.ok && (await result.json()).id ? 202 : 502);
   } catch {
     return reply(502);
   }

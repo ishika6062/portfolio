@@ -7,11 +7,10 @@
     "start": "next start"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/dm-sans": "^6.0.0",
-    "@fontsource/instrument-serif": "^6.0.0",
     "@tailwindcss/postcss": "^4.3.5",
     "lucide-react": "^1.96.0",
-    "motion": "^15.0.3",
     "next": "^16.5.3",
     "postcss": "^8.5.35",
     "react": "^19.3.1",
