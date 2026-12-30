@@ -25,3 +25,13 @@ Edit app/data.js for project content and profile links. The LinkedIn link stays 
 In app/data.js each project has its own name, date, image, alt text, action label, URL, introduction, case study and features. Put replacement screenshots in public as optimised 8:5 WebP files (for example 1440 × 900). Reference public/example.webp as /example.webp and update alt to describe the screen. Keep the original résumé at public/Ishika-Patel.pdf. The planet is pre-rendered, so no image generation step is needed.
 
 Before publishing, check both themes, navigate the menu using Tab and Escape, open each case study and download the résumé. After configuring Resend, test with your own address and check the inbox for delivery.
+
+## Interactive edition
+
+The source is JavaScript. Use Node 24, run npm ci, then npm run dev. For production, run npm run build and npm start. Keep the supplied package-lock.json along with package.json when upgrading. The app no longer depends on the old planet asset.
+
+Name.js renders the mixed-case heading with locally bundled Instrument Serif. A pointer distorts the lettering and reveals the theme colours. The idle wave runs after nine seconds while the heading is visible. Motion.js handles the inverted desktop cursor and scroll interactions. Touch devices use native controls. Reduced motion keeps the heading static and restores the native pointer.
+
+When updating from the sculpture edition replace the app directory and both package files before running npm ci. Keep your .git and .env.local files.
+
+The optimized heading uses precomputed Instrument Serif outlines in app/lettering.json. Regenerate the outlines if you change the name or typeface. Keep the accompanying font license. The optimized version requires no dependency changes from the Liquid edition.

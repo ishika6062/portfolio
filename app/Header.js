@@ -23,12 +23,25 @@ export default function Header() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  function toggle() {
+  function toggle(event) {
     const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try {
-      localStorage.theme = root.dataset.theme;
-    } catch {}
+    const change = () => {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        localStorage.theme = root.dataset.theme;
+      } catch {}
+    };
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return change();
+    const box = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty(
+      "--origin",
+      box.left + box.width / 2 + "px " + (box.top + box.height / 2) + "px",
+    );
+    document.startViewTransition(change);
   }
   return (
     <header
@@ -42,6 +55,7 @@ export default function Header() {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
+      <div className="progress" aria-hidden="true" />
       <div className="wrap flex items-center justify-between">
         <a
           className="logo"

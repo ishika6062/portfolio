@@ -49,82 +49,85 @@ export default function Contact() {
     }
   }
   return (
-    <section id="Contact" className="split">
-      <div>
-        <h2>
-          Let’s talk<span>.</span>
-        </h2>
-        <p>
-          Planning a storefront, building a web app or hiring a developer? Tell
-          me what you need and when you’d like to start.
-        </p>
-        <a className="link" href={"mailto:" + email}>
-          {email} <ArrowUpRight size={18} />
-        </a>
-        <div className="flex gap-5 mt-4">
-          <a
-            className="link"
-            href={github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub <ArrowUpRight size={18} />
+    <section id="Contact">
+      <h2 className="closing">
+        Let’s talk
+        <ArrowUpRight aria-hidden="true" strokeWidth={1.6} />
+      </h2>
+      <div className="reach">
+        <div>
+          <p>
+            Planning a storefront, building a web app or hiring a developer?
+            Tell me what you need and when you’d like to start.
+          </p>
+          <a className="link" href={"mailto:" + email}>
+            {email} <ArrowUpRight size={18} />
           </a>
-          {linkedin && (
+          <div className="flex gap-5 mt-4">
             <a
               className="link"
-              href={linkedin}
+              href={github}
               target="_blank"
               rel="noopener noreferrer"
             >
-              LinkedIn <ArrowUpRight size={18} />
+              GitHub <ArrowUpRight size={18} />
             </a>
-          )}
+            {linkedin && (
+              <a
+                className="link"
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn <ArrowUpRight size={18} />
+              </a>
+            )}
+          </div>
         </div>
+        <form
+          onSubmit={send}
+          onInput={() => {
+            if (!busy && status) setStatus("");
+          }}
+        >
+          <fieldset disabled={busy} className="grid sm:grid-cols-2 gap-7">
+            <label>
+              Name
+              <input autoComplete="name" name="name" maxLength={100} required />
+            </label>
+            <label>
+              Email
+              <input
+                name="email"
+                autoComplete="email"
+                type="email"
+                pattern=".+@.+[.].+"
+                maxLength={254}
+                required
+              />
+            </label>
+            <label className="sm:col-span-2">
+              Subject
+              <input name="subject" maxLength={150} required />
+            </label>
+            <label className="sm:col-span-2">
+              Message
+              <textarea name="message" maxLength={5000} rows={5} required />
+            </label>
+            <input hidden name="website" autoComplete="off" />
+            <button
+              type="submit"
+              aria-busy={busy}
+              className="btn primary justify-self-start"
+            >
+              {busy ? "Sending…" : "Send message"} <ArrowUpRight />
+            </button>
+          </fieldset>
+          <p role="status" aria-live="polite">
+            {status}
+          </p>
+        </form>
       </div>
-      <form
-        onSubmit={send}
-        onInput={() => {
-          if (!busy && status) setStatus("");
-        }}
-      >
-        <fieldset disabled={busy} className="grid sm:grid-cols-2 gap-5">
-          <label>
-            Name
-            <input autoComplete="name" name="name" maxLength={100} required />
-          </label>
-          <label>
-            Email
-            <input
-              name="email"
-              autoComplete="email"
-              type="email"
-              pattern=".+@.+[.].+"
-              maxLength={254}
-              required
-            />
-          </label>
-          <label className="sm:col-span-2">
-            Subject
-            <input name="subject" maxLength={150} required />
-          </label>
-          <label className="sm:col-span-2">
-            Message
-            <textarea name="message" maxLength={5000} rows={5} required />
-          </label>
-          <input hidden name="website" autoComplete="off" />
-          <button
-            type="submit"
-            aria-busy={busy}
-            className="btn primary justify-self-start"
-          >
-            {busy ? "Sending…" : "Send message"} <ArrowUpRight />
-          </button>
-        </fieldset>
-        <p role="status" aria-live="polite">
-          {status}
-        </p>
-      </form>
     </section>
   );
 }
